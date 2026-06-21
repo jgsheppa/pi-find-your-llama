@@ -17,10 +17,6 @@ export async function handleCreateModelFlow(ctx: ExtensionContext) {
 	}
 
 	const baseUrl = baseUrlInput.trim();
-	if (!/^http:\/\/localhost:\d+\/v1$/.test(baseUrl)) {
-		ctx.ui.notify("Invalid base URL. Cancelled.", "error");
-		return;
-	}
 
 	const config = withOpenAIConfig(baseUrl);
 	const model = await listModelsUI(ctx, config);
